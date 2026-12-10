@@ -1,0 +1,75 @@
+.home-particle .home-facts {
+  --facts-gap: clamp(10px, 1.25vw, 18px);
+  width: 100%;
+  margin-left: 0;
+  overflow: visible;
+  color: var(--home-navy);
+}
+
+.marquee_frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--facts-gap);
+}
+.marquee_viewport {
+  min-width: 0;
+  overflow-x: auto;
+  container-type: inline-size;
+  scroll-snap-type: x proximity;
+}
+.home-facts.is-enhanced .marquee_viewport {
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  mask-image: linear-gradient(to right, transparent, black 8px, black calc(100% - 16px), transparent);
+}
+.marquee_strip {
+  display: flex;
+  width: max-content;
+}
+.home-facts .marquee_cycle {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  gap: var(--facts-gap);
+  /* The tail gap matches the gap between cards, so each cycle joins seamlessly. */
+  padding-inline-end: var(--facts-gap);
+}
+.home-facts .marquee_fact {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(12px, 1.45vw, 22px);
+  min-height: clamp(68px, 6.8vw, 94px);
+  padding: 14px clamp(17px, 2.35vw, 34px);
+  border: 1px solid var(--home-line);
+  border-radius: 999px;
+  background: #fff;
+  font: 550 clamp(15px, 1.25vw, 19px)/1.28 "Inter Home", Inter, sans-serif;
+  scroll-snap-align: start;
+}
+.marquee_number {
+  flex: none;
+  color: var(--wa-digits-ink);
+  font: 400 clamp(27px, 3.2vw, 46px)/1 "WA Digits", Inter, sans-serif;
+  letter-spacing: .015em;
+  white-space: nowrap;
+}
+.marquee_caption { min-width: 0; max-width: 17ch; text-wrap: pretty; }
+.marquee_fact--text .marquee_caption { max-width: none; }
+.marquee_viewport:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (max-width: 768px) {
+  .home-facts .marquee_fact { max-width: 100cqw; }
+}
+@media (max-width: 360px) {
+  .home-facts .marquee_fact { gap: 10px; padding-inline: 15px; }
+  .marquee_number { font-size: 25px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee_strip { width: auto; }
+  .home-facts .marquee_cycle { flex: 1 1 auto; flex-wrap: wrap; padding: 0; }
+}

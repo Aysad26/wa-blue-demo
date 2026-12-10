@@ -1,0 +1,72 @@
+/* Светлая заставка: Inter, общая оптическая базовая линия, реальные ресурсы. */
+.home-particle .preloader {
+  background: #f7f8f8;
+  color: #161b23;
+}
+.home-particle .preloader::before {
+  content: "";
+  position: absolute;
+  top: clamp(24px, 3vw, 40px);
+  left: clamp(20px, 3vw, 48px);
+  width: clamp(176px, 15vw, 218px);
+  height: 44px;
+  background: url('../images/logo.svg') left center / contain no-repeat;
+}
+.home-particle .preloader_content {
+  left: clamp(20px, 3vw, 48px);
+  bottom: clamp(32px, 5vw, 64px);
+  gap: 14px;
+}
+.home-particle .preloader_label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #77818b;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .18em;
+}
+.home-particle .preloader_label::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: #0757d8;
+}
+.home-particle .preloader_counter {
+  font-family: "Inter Home", Inter, Arial, sans-serif;
+  align-items: baseline;
+  color: #151a21;
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+.home-particle .preloader_num {
+  font-size: clamp(58px, 7vw, 108px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.home-particle .preloader_percent {
+  color: #0757d8;
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  margin-left: .16em;
+  padding-bottom: 0;
+}
+.home-particle .preloader_progress {
+  height: 2px;
+  background: #e1e5e8;
+}
+.home-particle .preloader_progress-fill { background: #0757d8; }
+@media (max-width: 480px) {
+  .home-particle .preloader::before { top: 24px; width: 168px; height: 34px; }
+  .home-particle .preloader_content { bottom: 32px; gap: 12px; }
+  .home-particle .preloader_num { font-size: 64px; }
+  .home-particle .preloader_percent { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-particle .preloader_progress-fill { will-change: auto; }
+}

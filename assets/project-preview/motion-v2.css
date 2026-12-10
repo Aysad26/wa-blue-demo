@@ -1,0 +1,80 @@
+.wa-project-preview { position: relative; scroll-margin-top: 100px; }
+.wa-preview-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+}
+.wa-project-preview .card_img .wa-preview-video { object-position: 50% 30%; }
+.wa-project-preview[data-video-ready] .wa-preview-video { opacity: 1; }
+.wa-project-preview .wa-preview-toggle {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #dedede;
+  border-radius: var(--wa-control-radius, 14px);
+  background: #fff;
+  color: var(--wa-action-blue, #075dcc);
+  cursor: pointer;
+}
+.wa-project-preview .wa-preview-toggle[hidden] { display: none; }
+.wa-preview-toggle:hover { border-color: currentColor; }
+.wa-preview-toggle:focus-visible { outline: 2px solid var(--wa-action-blue, #075dcc); outline-offset: 2px; }
+.wa-preview-toggle svg { display: block; width: 18px; height: 18px; fill: currentColor; }
+.wa-preview-toggle[data-paused] .wa-preview-pause,
+.wa-preview-toggle:not([data-paused]) .wa-preview-play { display: none; }
+
+/* Portfolio media use the original cover to establish the frame. */
+[data-preview-kind="pilates"] .wa-preview-video{object-position:center!important;transition:opacity .4s ease}
+.wa-pilates-wash,.wa-pilates-logo{
+ position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s ease;
+}
+.wa-pilates-wash{background:linear-gradient(145deg,#35182324,#24131d57);z-index:1}
+.wa-pilates-logo{inset:50% auto auto 50%;width:min(37%,240px);height:auto;aspect-ratio:1;translate:-50% -50%;z-index:2}
+.wa-project-preview[data-video-ready] :is(.wa-pilates-wash,.wa-pilates-logo){opacity:1}
+.works .card_img .wa-pilates-logo > img{
+ position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;
+}
+.wa-pilates-spinner{position:absolute;inset:0;animation:wa-pilates-spin 32s linear infinite;animation-play-state:paused}
+.works .card_img .wa-pilates-spinner > img{display:block;width:100%;height:100%;object-fit:contain}
+[data-preview-moving] .wa-pilates-spinner{animation-play-state:running}
+@keyframes wa-pilates-spin{to{transform:rotate(360deg)}}
+
+.works .card_img[data-preview-orbit]{isolation:isolate;overflow:hidden}
+.wa-water-layers,.wa-water-splash{position:absolute;inset:0;pointer-events:none}
+.wa-water-layers{visibility:hidden;opacity:0;transition:opacity .16s ease}
+[data-orbit-ready] .wa-water-layers{visibility:visible;opacity:1}
+.wa-site .works .card .card_img[data-preview-orbit] img{object-position:51.13% 46.57%}
+.wa-water-splash{
+ transform:scaleY(var(--water-perspective,.96)) rotate(var(--water-angle,0deg));
+ transform-origin:51.13% 46.57%;
+}
+.works .card_img .wa-water-layers img{
+ position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;
+}
+
+.works .card_img[data-preview-seasons]{isolation:isolate;overflow:hidden}
+.works .card_img[data-preview-seasons] .wa-season-summer{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;
+ transition:opacity .72s cubic-bezier(.2,.62,.25,1);
+}
+.works .card_img:focus-visible .wa-season-summer{opacity:1!important}
+@media(hover:hover) and (pointer:fine){
+ .works .card_img:hover .wa-season-summer{opacity:1!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .wa-preview-video,.wa-pilates-wash,.wa-pilates-logo,.wa-water-layers{transition:none}
+ .wa-pilates-spinner{animation:none}
+ .wa-water-layers{display:none}
+ .works .card_img[data-preview-seasons] .wa-season-summer{transition:none}
+}

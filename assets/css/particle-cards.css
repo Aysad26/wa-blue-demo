@@ -1,0 +1,106 @@
+/* Complete masters: framing calibrated to the previous cards at 88% object scale. */
+:is(.home-particle .services, .services-page) .service-card--particles {
+  --card-art-width: .898;
+  --card-art-top: -.842;
+  --card-art-offset: -.013;
+  background: #00113d;
+}
+:is(.home-particle .services, .services-page) .service-card--particles[data-particle-art="design"] {
+  --card-art-width: .942;
+  --card-art-top: -.934;
+  --card-art-offset: 0;
+}
+:is(.home-particle .services, .services-page) .service-card--particles[data-particle-art="support"] {
+  --card-art-width: .930;
+  --card-art-top: -.889;
+  --card-art-offset: .015;
+}
+.particle-card-viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.particle-card-viewport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(90deg, #00113d, transparent 14%, transparent 86%, #00113d);
+}
+:is(.home-particle .services, .services-page) .service-card--particles :is(.service-card_img, .particle-card-burst) {
+  position: absolute;
+  width: var(--card-image-width, 90%);
+  height: auto;
+  max-width: none;
+  inset: auto;
+  left: var(--card-image-left, 50%);
+  top: var(--card-image-top, 0px);
+  transform: translateX(-50%);
+}
+:is(.home-particle .services, .services-page) .service-card--particles .service-card_img {
+  z-index: 0;
+  object-fit: contain;
+  transform-origin: 50% 60%;
+  filter: none;
+  transition: opacity .65s ease, transform .8s cubic-bezier(.22,1,.36,1);
+}
+:is(.home-particle .services, .services-page) .service-card--particles::before {
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(6,23,55,.22), rgba(6,23,55,.08) 34%, transparent 57%);
+}
+:is(.home-particle .services, .services-page) .service-card--particles .service-card_title { z-index: 2; }
+
+:is(.home-particle .services, .services-page) .service-card--particles[data-particle-state="scattered"] .service-card_img { opacity: .20; transform: translateX(-50%) scale(1.025); }
+.particle-card-burst { z-index: 1; pointer-events: none; }
+.particle-card-burst .particle-flight { opacity: 0; transform-box: view-box; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.home-particle .services, .services-page) .service-card--particles .service-card_img { transition: none; }
+}
+.particle-card-hint {
+  position: absolute;
+  z-index: 2;
+  right: 20px;
+  bottom: 18px;
+  padding: 9px 14px;
+  border: 1px solid #d5ecff4d;
+  border-radius: 30px;
+  background: #081b43e8;
+  color: #d5ecff;
+  font-size: 13px;
+  line-height: 1.25;
+  pointer-events: none;
+}
+.particle-card-hint[hidden] { display: none; }
+
+:is(.home-particle .services, .services-page) .service-card--particles[data-particle-art="bitrix"] { --card-art-width: .90; --card-art-top: -1.0; --card-art-offset: 0; }
+:is(.home-particle .services, .services-page) .service-card--particles[data-particle-art="government"] { --card-art-width: .74; --card-art-top: -.92; --card-art-offset: 0; }
+
+/* The same 4:3 coordinate space for the fallback raster and the flying squares. */
+:is(.home-particle .services, .services-page) .service-card--raster {
+  --card-image-width: 100%;
+  --card-image-top: 32%;
+  background: radial-gradient(ellipse at 57% 76%, #0d2c64, #06163e 74%, #061438);
+}
+.services-page .i-services .service-card--raster { --card-image-top: 26%; }
+.wa-site .service-card--raster .particle-card-viewport::after { content: none; }
+:is(.home-particle .services, .services-page) .service-card--raster .service-card_img {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent),
+              linear-gradient(180deg, transparent, #000 18%, #000 91%, transparent);
+  mask-composite: intersect;
+}
+.wa-site .service-card--raster .particle-card-burst { aspect-ratio: 4 / 3; overflow: visible; }
+.wa-site .service-card--raster .service-card_title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: manual;
+  text-wrap: balance;
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+  .services-page .i-services .service-card--raster { --card-image-width: 87%; --card-image-top: 24%; }
+}
+@media (max-width: 380px) {
+  .services-page .i-services .service-card--raster[data-particle-art="government"] { --card-image-top: 30%; }
+}

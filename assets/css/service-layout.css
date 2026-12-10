@@ -1,0 +1,108 @@
+/* Service pages: one gutter, one section rhythm, independent of legacy margins. */
+.wa-service-page {
+ --service-section-space:clamp(48px,6vw,80px);
+ --service-block-space:clamp(24px,3vw,36px);
+ --service-copy:#526471;
+}
+.wa-site.wa-service-page .main-inner {padding-top:clamp(112px,10vw,148px);padding-bottom:var(--service-section-space);}
+.wa-site.wa-service-page .top-screen.wa-art-hero {gap:clamp(28px,4vw,64px);margin-bottom:var(--service-section-space);}
+.wa-site.wa-service-page .breadcrumbs {margin:0 0 18px;line-height:1.5;}
+.wa-site.wa-service-page .inner-title {margin:0 0 24px;}
+.wa-site.wa-service-page .description {margin:0;line-height:1.6;}
+.wa-site.wa-service-page .description p {margin:0;}
+.wa-site.wa-service-page .description p+p {margin-top:16px;}
+.wa-site.wa-service-page .description p:empty {display:none;}
+.wa-site.wa-service-page .description .button {margin-top:24px;}
+.wa-site.wa-service-page .page_content > .content-wrap {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--service-section-space);}
+.wa-site.wa-service-page .page_content > .content-wrap > section {margin:0;min-width:0;}
+.wa-site.wa-service-page .page_content > .content-wrap > :is(.section,.section-w-icons,.section-w-columns,.section-screen,.i-services) {padding-block:0;}
+.wa-site.wa-service-page .page_content section > :is(.title,.title-sm) {margin:0 0 var(--service-block-space);line-height:1.25;}
+.wa-site.wa-service-page .page_content .white-banner {padding:clamp(26px,3.5vw,48px);border-radius:24px;border:1px solid #e4e8eb;}
+.wa-site.wa-service-page .white-banner > .title-sm {margin:0;font-family:"Inter Home",Inter,Arial,sans-serif;font-size:clamp(20px,2.2vw,28px);font-weight:600;line-height:1.45;letter-spacing:-.02em;text-transform:none;text-align:left;}
+.wa-site.wa-service-page .section-w-icons {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:start;}
+.wa-site.wa-service-page .section-w-icons .block-w-icon-grid {width:auto;min-width:0;gap:26px 28px;}
+.wa-site.wa-service-page .section-w-icons .title-sm {margin-bottom:20px;}
+.wa-site.wa-service-page .section-w-icons_description {margin:0;line-height:1.6;color:var(--service-copy);}
+.wa-site.wa-service-page .block-w-icon {font-size:16px;line-height:1.45;align-items:center;}
+.wa-site.wa-service-page .block-w-icon_text {min-width:0;}
+.wa-site.wa-service-page .i-services {margin:0;gap:var(--service-section-space);}
+.wa-site.wa-service-page .i-service {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;}
+.wa-site.wa-service-page .i-service_text {padding:0;min-width:0;}
+.wa-site.wa-service-page .i-service_description {margin:0 0 24px;font-size:clamp(17px,1.35vw,20px);line-height:1.65;color:var(--service-copy);}
+.wa-site.wa-service-page .i-price {gap:24px;}
+.wa-site.wa-service-page .i-price .price-card {padding:clamp(26px,3vw,40px);gap:28px;border-radius:26px;justify-content:space-between;align-items:stretch;border:1px solid #e1e6e9;}
+.wa-site.wa-service-page .price-card_top {display:flex;flex-direction:column;gap:16px;}
+.wa-site.wa-service-page .price-card_tag {
+ align-self:flex-start;max-inline-size:100%;justify-content:flex-start;
+ margin:0;padding:8px 16px;font-size:clamp(16px,1.4vw,20px);
+ line-height:1.3;text-align:left;overflow-wrap:anywhere;
+}
+.wa-site.wa-service-page .price-card_time:empty {display:none;}
+.wa-site.wa-service-page .price-card_desc {margin:0;max-width:none;font-size:16px;line-height:1.6;color:var(--service-copy);opacity:1;text-align:left;}
+.wa-site.wa-service-page .price-card_value {margin-top:4px;font-size:clamp(24px,2.4vw,34px);line-height:1.25;text-align:left;}
+.wa-site.wa-service-page .price-card_bottom {display:grid;gap:18px;}
+.wa-site.wa-service-page .i-price .price-card_bottom > .button {
+ justify-self:start;width:fit-content;max-inline-size:100%;
+ padding:12px 22px;font-size:clamp(16px,1.05vw,18px);
+}
+.wa-site.wa-service-page .price-card_notes {margin:0;gap:12px;}
+.wa-site.wa-service-page .price-card_notes p {font-size:14px;line-height:1.6;color:#657580;opacity:1;text-align:left;}
+
+/* Match the start of both CTAs in a row, even when the notes wrap differently. */
+@supports (grid-template-rows:subgrid) {
+ @media (width > 768px) {
+  .wa-site.wa-service-page .i-price .price-card {
+   display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:28px;
+  }
+  .wa-site.wa-service-page .i-price .price-card_bottom {
+   margin-top:0;align-content:start;
+  }
+ }
+}
+
+.wa-site.wa-service-page .table-block {padding:clamp(22px,3vw,40px);border-radius:24px;border:1px solid #e1e6e9;}
+.wa-site.wa-service-page .table-block th {width:28%;line-height:1.4;}
+.wa-site.wa-service-page .table-block :is(th,td) {padding:22px 18px;}
+.wa-site.wa-service-page .table-block ul {margin:0;}
+.wa-site.wa-service-page .table-block li {line-height:1.55;margin-bottom:8px;}
+.wa-site.wa-service-page .section-form {margin-top:var(--service-section-space);}
+.wa-site.wa-service-page .documents .document {padding-block:24px;}
+/* The image stays adjacent to the headline on mobile, ahead of long explanatory copy. */
+@media(max-width:1100px){
+ .wa-site.wa-service-page .top-screen.wa-art-hero {grid-template-columns:minmax(0,1fr);row-gap:24px;}
+ .wa-site.wa-service-page .wa-art-hero .top-screen_wrap {display:contents;}
+ .wa-site.wa-service-page .wa-art-hero .breadcrumbs {grid-row:1;margin:0;}
+ .wa-site.wa-service-page .wa-art-hero .inner-title {grid-row:2;margin:0;}
+ .wa-site.wa-service-page .wa-art-hero .top-screen_pic {grid-column:1;grid-row:3;width:min(100%,420px);margin:0;}
+ .wa-site.wa-service-page .wa-art-hero .description {grid-column:1;grid-row:4;}
+ .wa-site.wa-service-page .wa-art-hero .link-w-arrow-list {grid-column:1;grid-row:5;margin:0;}
+ .wa-site.wa-service-page .section-w-icons {grid-template-columns:minmax(0,1fr);gap:28px;}
+}
+@media(max-width:768px){
+ .wa-site.wa-service-page .main-inner {padding-top:100px;}
+ .wa-site.wa-service-page .wa-art-hero .top-screen_pic {width:min(100%,360px);}
+ .wa-site.wa-service-page .description {font-size:17px;}
+ .wa-site.wa-service-page .i-service {gap:24px;}
+ .wa-site.wa-service-page .section-w-icons .block-w-icon-grid {gap:20px;}
+ .wa-site.wa-service-page .i-price {gap:20px;}
+ .wa-site.wa-service-page .table-block {padding:8px 20px;}
+ .wa-site.wa-service-page .table-block--works-list :is(table,tbody,tr,th,td) {display:block;width:100%;}
+ .wa-site.wa-service-page .table-block--works-list tr {border-bottom:1px solid #e4e8eb;}
+ .wa-site.wa-service-page .table-block--works-list tr:last-child {border-bottom:0;}
+ .wa-site.wa-service-page .table-block--works-list th {padding:22px 0 12px;border:0;font-size:16px;}
+ .wa-site.wa-service-page .table-block--works-list td {padding:0 0 22px;border:0;font-size:15px;}
+ .wa-site.wa-service-page .table-block--works-list li:last-child {margin-bottom:0;}
+}
+@media(max-width:1024px){
+ .wa-site.wa-service-page .i-service {display:flex;flex-direction:column;align-items:stretch;gap:24px;}
+ .wa-site.wa-service-page .i-service > .service-card--particles {width:100%;}
+}
+.wa-site.wa-service-page .price-card_time {margin:0;text-align:left;line-height:1.3;}
+
+.wa-site.wa-service-page .section-w-icons_left { min-width:0; }
+.wa-site.wa-service-page .section-w-icons_left .title-sm {
+ overflow-wrap:anywhere; hyphens:auto;
+}
+@media(max-width:380px){
+ .wa-site.wa-service-page .section-w-icons_left .title-sm { font-size:clamp(18px,5.65vw,22px); }
+}

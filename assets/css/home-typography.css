@@ -1,0 +1,59 @@
+/* Кириллица Inter для главной; Bounded — заголовок первого экрана. */
+@font-face { font-family: "Inter Home"; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter Home"; src: url("../fonts/inter-cyrillic-400-normal.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; unicode-range: U+0400-052F, U+2DE0-2DFF, U+A640-A69F; }
+@font-face { font-family: "Inter Home"; src: url("../fonts/inter-latin-500-normal.woff2") format("woff2"); font-style: normal; font-weight: 500; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter Home"; src: url("../fonts/inter-cyrillic-500-normal.woff2") format("woff2"); font-style: normal; font-weight: 500; font-display: swap; unicode-range: U+0400-052F, U+2DE0-2DFF, U+A640-A69F; }
+@font-face { font-family: "Inter Home"; src: url("../fonts/inter-latin-600-normal.woff2") format("woff2"); font-style: normal; font-weight: 600; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter Home"; src: url("../fonts/inter-cyrillic-600-normal.woff2") format("woff2"); font-style: normal; font-weight: 600; font-display: swap; unicode-range: U+0400-052F, U+2DE0-2DFF, U+A640-A69F; }
+@font-face { font-family: "Inter Home"; src: url("../fonts/inter-latin-700-normal.woff2") format("woff2"); font-style: normal; font-weight: 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter Home"; src: url("../fonts/inter-cyrillic-700-normal.woff2") format("woff2"); font-style: normal; font-weight: 700; font-display: swap; unicode-range: U+0400-052F, U+2DE0-2DFF, U+A640-A69F; }
+
+.home-particle { font-family: "Inter Home", Inter, sans-serif; line-height: 1.5; }
+.home-particle .main-screen_title { letter-spacing: -.018em; line-height: 1.1; }
+.home-particle .main-screen_subtitle { font-size: clamp(18px, 1.45vw, 23px); line-height: 1.42; font-weight: 400; letter-spacing: -.01em; }
+.home-particle .title, .home-particle .title-sm, .home-particle .subtitle, .home-particle .s-bitrix_title { line-height: 1.15; letter-spacing: -.015em; }
+.home-particle .s-bitrix_description, .home-particle .form-block_text { font-size: clamp(16px, 1.15vw, 19px); line-height: 1.55; font-weight: 400; }
+.home-particle .s-bitrix_description { max-width: 62ch; }
+.home-particle .service-card_title { line-height: 1.24; letter-spacing: -.012em; }
+.home-particle .card_title { line-height: 1.3; letter-spacing: -.01em; }
+.home-particle .card_tags { font-size: clamp(14px, .85vw, 16px); line-height: 1.5; }
+.home-particle .price-card_title { line-height: 1.4; }
+.home-particle .price-card_value { font-variant-numeric: tabular-nums; line-height: 1.2; }
+.home-particle .price-card_value-old { font-weight: 400; }
+.home-particle .price-card_link { font-size: clamp(15px, 1vw, 18px); line-height: 1.4; }
+.home-particle .f-contacts { font-weight: 400; line-height: 1.55; }
+.home-particle .f-contacts_item, .home-particle .f-link, .home-particle .copyright { line-height: 1.5; }
+.home-particle .f-link, .home-particle .copyright { font-weight: 400; }
+@media (min-width: 1101px) { .home-particle .nav_link { font-size: clamp(14px, 1.05vw, 17px); line-height: 1.3; } }
+@media (max-width: 768px) {
+  .home-particle .main-screen_title { font-size: clamp(32px, 8.4vw, 54px); line-height: 1.12; }
+  .home-particle .main-screen_subtitle { font-size: 17px; line-height: 1.45; }
+  .home-particle .f-contacts_item, .home-particle .f-link, .home-particle .copyright { font-size: 15px; }
+}
+@media (max-width: 380px) { .home-particle .main-screen_title { font-size: clamp(29px, 8.3vw, 32px); } }
+
+/* Roboto Flex 3.000, экземпляр wght 750 / wdth 151 / opsz 40. */
+@font-face {
+  font-family: "Roboto Flex Hero";
+  src: url("../fonts/roboto-flex-hero.woff") format("woff");
+  font-style: normal;
+  font-weight: 750;
+  font-display: swap;
+}
+
+html:not([data-home-heading="bounded"]) .home-particle .main-screen_title {
+  font-family: "Roboto Flex Hero", Bounded, sans-serif;
+  font-weight: 750;
+  font-size: clamp(44px, 5.7vw, 82px);
+  line-height: 1.06;
+  letter-spacing: .012em;
+  word-spacing: .075em;
+}
+@media (max-width: 768px) {
+  html:not([data-home-heading="bounded"]) .home-particle .main-screen_title {
+    font-size: clamp(29px, 9.75vw, 54px);
+    line-height: 1.09;
+  }
+}
+
+html[data-home-heading="bounded"] .home-particle .main-screen_title { font-family: Bounded, sans-serif; font-weight: 700; font-variation-settings: normal; letter-spacing: -.018em; word-spacing: normal; }

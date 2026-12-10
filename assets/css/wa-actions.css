@@ -1,0 +1,51 @@
+:root { --green: #d6ed3a; --wa-lime-hover: #dff263; --wa-lime-active: #c5dc29; }
+/* Quiet in-section actions; the main conversion stays in the brand lime. */
+.button.button-primary {
+  background: #e3edf5;
+  color: #173f65;
+  box-shadow: inset 0 0 0 1px #d4e0ea;
+}
+.button.button-primary:hover { background: #d6e5f1; transform: translateY(-1px); }
+.button.button-primary:active { background: #cbdde9; transform: translateY(0); }
+.button.button-primary[data-cta="primary"] {
+  background: var(--green, #d4ed00);
+  color: var(--black, #18232f);
+  box-shadow: none;
+}
+.button.button-primary[data-cta="primary"]:hover { background: var(--wa-lime-hover); }
+.button-outline, .home-particle .button-outline {
+  background: #edeef0;
+  color: #36434f;
+  box-shadow: inset 0 0 0 1px #dfe2e5;
+}
+.button-outline:hover, .home-particle .button-outline:hover,
+.home-particle .button-outline:focus-visible { background: #e3e5e7; color: #18232f; box-shadow: inset 0 0 0 1px #cbd0d5; }
+
+@media (prefers-reduced-motion: reduce) {
+  .button.button-primary { transition: none; }
+  .button.button-primary:hover { transform: none; }
+}
+
+/* The same action hierarchy on every content page. */
+.wa-site .top-screen-link {
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:12px 20px;border-radius:50px;line-height:1.25;
+  background:#e3edf5;color:#173f65;box-shadow:inset 0 0 0 1px #d4e0ea;
+  text-decoration:none;
+}
+.wa-site .top-screen-link:hover {background:#d6e5f1;}
+.wa-site .link-green {color:var(--blue,#0057d9);}
+.wa-site .button[data-tone="secondary"] {background:#edeef0;color:#36434f;box-shadow:inset 0 0 0 1px #dfe2e5;}
+.wa-site .button[data-tone="secondary"]:hover {background:#e3e5e7;}
+.wa-site .tabs-head_button {background:#edeef0;border-color:#dfe2e5;color:#36434f;}
+.wa-site .tabs-head_button.active {background:#e3edf5;border-color:#b8cfe2;color:#173f65;}
+.wa-site :is(.button,.top-screen-link,.tabs-head_button):focus-visible {outline:2px solid #0057d9;outline-offset:4px;}
+.wa-site .button.button-primary[data-cta="primary"]:active {background:var(--wa-lime-active);}
+.wa-site .button:disabled {opacity:.5;cursor:default;transform:none;}
+
+/* One symmetrical radius for actions and text fields, at every breakpoint. */
+:root {--wa-control-radius:14px;--wa-action-blue:#075dcc;--wa-action-blue-hover:#064fad;}
+.wa-site :is(.button,.top-screen-link,.tabs-head_button,.form-item_input,.form-item_textarea,.input-file) {border-radius:var(--wa-control-radius);}
+.wa-service-page :is(.i-service_text,.price-card) .button.button-primary {background:var(--wa-action-blue);color:#fff;box-shadow:none;}
+.wa-service-page :is(.i-service_text,.price-card) .button.button-primary:hover {background:var(--wa-action-blue-hover);}
+.wa-service-page :is(.i-service_text,.price-card) .button.button-primary:active {background:#04458f;}

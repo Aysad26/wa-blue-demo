@@ -1,0 +1,6 @@
+:root{--wa-digits-ink:#62676e;}
+@font-face{font-family:"WA Digits";src:url("/wa-blue-demo/assets/fonts/wa-digits-regular.woff?v=1") format("woff");font-style:normal;font-weight:400;font-display:swap;}
+.wa-site .r-numbers-item .r-numbers-item_value{display:block;width:auto;max-width:100%;font-family:"WA Digits",Inter,Arial,sans-serif;font-weight:400;font-size:clamp(32px,5.2vw,76px);line-height:1.12;letter-spacing:.015em;color:var(--wa-digits-ink);white-space:nowrap;}
+@media(max-width:480px){.wa-site .r-numbers-item .r-numbers-item_value{font-size:clamp(30px,8vw,38px);}}
+
+.wa-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}

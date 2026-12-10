@@ -1,0 +1,20 @@
+/* Approved artwork is scoped to service page heroes only. */
+.top-screen.wa-art-hero {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.72fr);
+  align-items:center;gap:clamp(28px,4vw,72px);min-height:0;
+  max-width:1800px;margin:0 auto 80px;padding:0 20px;
+}
+.wa-art-hero .top-screen_wrap {grid-column:1;grid-row:1;min-width:0;padding:0;margin:0;max-width:100%;}
+.wa-art-hero .inner-title,.wa-art-hero .description {width:100%;max-width:100%;}
+.wa-art-hero .top-screen_pic {
+  display:block;position:static;grid-column:2;grid-row:1;justify-self:center;
+  width:100%;height:auto;max-width:650px;max-height:650px;object-fit:contain;
+}
+@media(max-width:1100px){
+  .top-screen.wa-art-hero {grid-template-columns:minmax(0,1fr);gap:22px;margin-bottom:56px;}
+  .wa-art-hero .top-screen_pic {grid-column:1;grid-row:2;max-width:480px;max-height:380px;}
+}
+@media(max-width:768px){
+  .top-screen.wa-art-hero {margin-bottom:44px;gap:18px;}
+  .wa-art-hero .top-screen_pic {max-width:420px;max-height:340px;}
+}

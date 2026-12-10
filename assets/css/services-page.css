@@ -1,0 +1,56 @@
+/* One service = one particle scene and its existing description. */
+.services-page .top-screen .description { max-width: 58ch; }
+.services-page .link-w-arrow-list { display: grid; gap: 0; width: 100%; max-width: 640px; border-top: 1px solid #d8dde0; }
+.services-page .link-w-arrow {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  width: 100%; min-height: 56px; padding: 15px 0; margin: 0;
+  border-bottom: 1px solid #d8dde0; color: #263541;
+  font-size: clamp(15px, 1.1vw, 18px); font-weight: 500; line-height: 1.35;
+  text-decoration: none; transition: color .2s, padding .2s, background-color .2s;
+}
+.services-page .link-w-arrow_arrow { flex: 0 0 20px; width: 20px; height: 20px; overflow: visible; transform: none; }
+.services-page .link-w-arrow_arrow svg { position: static; display: block; width: 20px; height: 20px; color: #748897; transform: none; }
+.services-page .link-w-arrow_arrow svg + svg { display: none; }
+.services-page .link-w-arrow:hover { color: #0057d9; padding-inline: 12px; background: #edeef080; }
+.services-page .link-w-arrow:focus-visible { outline: 2px solid #0057d9; outline-offset: 3px; }
+.services-page .i-services { gap: clamp(36px, 4.5vw, 72px); }
+.services-page .i-service { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 80px); }
+.services-page .i-service_text { min-width: 0; padding-inline: clamp(0px, 2vw, 28px); }
+.services-page .i-service_description { max-width: 52ch; margin-bottom: 28px; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.6; color: #40515e; }
+.services-page .i-service_text .button { display: inline-flex; width: auto; min-height: 48px; font-size: 16px; }
+.services-page .service-card--particles {
+  position: relative; isolation: isolate; display: block; overflow: hidden;
+  aspect-ratio: 1.05; height: auto; min-height: 300px; border-radius: clamp(24px, 2.35vw, 34px);
+  padding: clamp(24px, 2.8vw, 44px); color: #f2f8ff; text-decoration: none;
+}
+.services-page .service-card--particles::before { content: ''; position: absolute; inset: 0; pointer-events: none; }
+.services-page .service-card_title { position: relative; max-width: 26ch; margin: 0; font-family: var(--font-family-title); font-size: clamp(19px, 1.75vw, 29px); font-weight: 700; line-height: 1.25; text-transform: uppercase; color: #f2f8ff; }
+.services-page .service-card--particles:focus-visible { outline: 3px solid #0057d9; outline-offset: 5px; }
+/* Keep the original desktop sequence: copy on the left in the first row, then artwork. */
+@media (width > 1024px) {
+  .wa-service-page.services-page .i-services > .i-service { grid-template-areas: "art copy"; }
+  .wa-service-page.services-page .i-services > .i-service:nth-child(odd) { grid-template-areas: "copy art"; }
+  .wa-service-page.services-page .i-service > .service-card--particles { grid-area: art; }
+  .wa-service-page.services-page .i-service > .i-service_text { grid-area: copy; }
+}
+@media (max-width: 1024px) {
+  .services-page .i-service { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .services-page .service-card--particles { order: -1; width: 100%; max-height: 610px; aspect-ratio: 1.25; }
+  .services-page .i-service_text { padding: 0 2px; }
+  .services-page .i-service_description { max-width: 65ch; }
+}
+@media (max-width: 600px) {
+  .services-page .link-w-arrow { min-height: 54px; padding-block: 14px; gap: 16px; font-size: 15px; }
+  .services-page .service-card--particles { min-height: 280px; aspect-ratio: 1.05; padding: 24px; }
+  .services-page .service-card_title { font-size: clamp(18px, 4.8vw, 24px); line-height: 1.24; }
+  .services-page .i-service_description { font-size: 16px; line-height: 1.55; margin-bottom: 20px; }
+  .services-page .i-services { gap: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .services-page .link-w-arrow { transition: none; } }
+
+.services-page .link-w-arrow { font-family: Inter, Arial, sans-serif; text-transform: none; }
+.services-page .link-w-arrow:hover .link-w-arrow_arrow svg { transform: none; color: #0057d9; }
+.services-page .top-screen .link-w-arrow-list { padding-bottom: 0; }
+@media (max-width: 380px) {
+  .services-page [data-particle-art="government"] .service-card_title { font-size: 16px; }
+}

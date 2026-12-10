@@ -1,0 +1,340 @@
+/* Доработка блоков главной. Внутренние шаблоны используют прежние стили. */
+.home-particle {
+  --home-navy: #081b43;
+  --home-ink-blue: #10244d;
+  --home-muted: #536278;
+  --home-line: #d8e0eb;
+  --home-soft-blue: #e6effa;
+}
+.home-particle .button-outline {
+  color: var(--blue);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #9cbbe6;
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+.home-particle .button-outline:hover,
+.home-particle .button-outline:focus-visible {
+  background: var(--home-soft-blue);
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.home-particle .button-outline:active { background: #d8e8fb; }
+.home-particle .fix-social-link--tel::before { background: var(--home-navy); }
+.home-particle .fix-social-link--tel::after { border-color: #aebfd9; }
+.home-particle .home-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Услуги: одинаковая зона заголовков, исходная графика с оптической подстройкой. */
+.home-particle .home-services-section .title-sm {
+  max-width: 1220px;
+  margin-inline: auto;
+  font-size: clamp(23px, 2.58vw, 43px);
+  line-height: 1.17;
+  text-wrap: balance;
+}
+.home-particle .services .service-card {
+  --art-zoom: 1;
+  --art-x: 50%;
+  position: relative;
+  isolation: isolate;
+  height: auto;
+  min-height: clamp(280px, 27vw, 470px);
+  aspect-ratio: 1.05;
+  padding: clamp(23px, 2.45vw, 42px);
+  border-radius: clamp(22px, 2.35vw, 34px);
+  background: #0b1e57;
+}
+.home-particle .services .service-card:nth-child(1) { --art-zoom: 1.035; --art-x: 48%; }
+.home-particle .services .service-card:nth-child(2) { --art-x: 54%; }
+.home-particle .services .service-card:nth-child(3) { --art-zoom: 1.115; --art-x: 55%; }
+.home-particle .services .service-card_img {
+  z-index: -2;
+  object-position: var(--art-x) 100%;
+  transform: scale(var(--art-zoom));
+  transform-origin: var(--art-x) 100%;
+  filter: saturate(.88);
+}
+.home-particle .services .service-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 23, 65, .78) 0%, rgba(8, 23, 65, .35) 41%, rgba(8, 23, 65, 0) 76%);
+  pointer-events: none;
+}
+.home-particle .services .service-card_title {
+  max-width: 24ch;
+  margin: 0;
+  font-size: clamp(18px, 1.7vw, 28px);
+  line-height: 1.22;
+}
+
+/* Работы: чередование на широком экране и единая подпись под изображением на узком. */
+.home-particle .works .card_img { border-radius: clamp(20px, 2vw, 30px); background: #e3e9f0; }
+.home-particle .works .card_tags { color: var(--home-muted); }
+.home-particle .works .card_img img { transition: filter .24s ease; }
+@media (hover: hover) {
+  .home-particle .works a.card_img:hover img { filter: brightness(1.07); }
+}
+@media (min-width: 1025px) {
+  .home-particle .works .card--img-left { grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); }
+  .home-particle .works .card--img-right { grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); }
+  .home-particle .works .card:not(.card--full) .card_text { padding-block: clamp(38px, 6vw, 94px); }
+  .home-particle .works .card--full .card_img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, rgba(7, 19, 45, .82), rgba(7, 19, 45, .40) 45%, transparent 82%), linear-gradient(180deg, rgba(7, 19, 45, .23), transparent 58%);
+    pointer-events: none;
+  }
+  .home-particle .works .card--full .card_tags { color: #e6edf7; }
+}
+@media (max-width: 1024px) {
+  .home-particle .works .card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: visible;
+    gap: 15px;
+  }
+  .home-particle .works .card .card_img {
+    position: relative;
+    inset: auto;
+    order: -1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  .home-particle .works .card .card_text {
+    max-width: 48rem;
+    padding: 0 2px;
+    gap: 7px;
+  }
+  .home-particle .works .card .card_text .card_title {
+    color: var(--black);
+    font-size: clamp(17px, 2.55vw, 24px);
+    line-height: 1.32;
+  }
+  .home-particle .works .card .card_text .card_tags { color: var(--home-muted); font-size: 14px; }
+}
+@media (max-width: 600px) {
+  .home-particle .works .card .card_img { aspect-ratio: 4 / 3; }
+  .home-particle .works .card .card_img img { object-position: 50% 50%; }
+}
+
+/* Стоимость: заголовки, действующие цены и кнопки располагаются по общим строкам. */
+.home-particle .price { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+.home-particle .price-card {
+  display: grid;
+  grid-template-rows: minmax(4.2em, 1fr) auto auto minmax(1.4em, auto);
+  justify-content: stretch;
+  align-content: start;
+  align-items: start;
+  height: auto;
+  min-height: 0;
+  padding: clamp(21px, 2.6vw, 44px);
+  gap: 16px;
+  border-radius: clamp(22px, 2.35vw, 34px);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--home-line);
+}
+.home-particle .price-card_title {
+  grid-row: 1;
+  min-height: 0;
+  margin: 0;
+  font-size: clamp(16px, 1.23vw, 21px);
+  text-align: left;
+}
+.home-particle .price-card_value {
+  grid-row: 2;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 3.1rem;
+  gap: 4px;
+  margin: 0;
+  color: var(--home-ink-blue);
+  font-size: clamp(21px, 1.75vw, 30px);
+  line-height: 1.24;
+}
+.home-particle .price-card_value-old {
+  position: static;
+  width: auto;
+  opacity: 1;
+  text-align: left;
+  color: var(--home-muted);
+  font-size: 14px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #748399;
+}
+.home-particle .price-card .button {
+  grid-row: 3;
+  justify-self: stretch;
+  min-height: 48px;
+  padding: 12px 16px;
+  font-size: clamp(15px, 1.05vw, 18px);
+  line-height: 1.25;
+}
+.home-particle .price-card_link { grid-row: 4; justify-self: start; }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 769px) {
+    .home-particle .price-card { grid-row: span 4; grid-template-rows: subgrid; }
+  }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .home-particle .price { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Плавающие элементы и короткие доступные состояния управления. */
+.home-particle .home-contact-toggle { display: none; }
+.home-particle .fix-social-actions { display: flex; flex-direction: column; gap: inherit; }
+.home-particle .cookie:not(.active) { pointer-events: none; }
+.home-particle .cookie_text a { color: var(--blue); text-underline-offset: 2px; }
+.home-particle .cookie_buttons .js-cookie-button {
+  color: var(--home-ink-blue);
+  background: #f5f8fc;
+  box-shadow: inset 0 0 0 1px #b4c5dc;
+  font-weight: 550;
+}
+.home-particle .cookie_buttons .js-cookie-button:hover { background: var(--home-soft-blue); }
+.home-particle :is(.slider-bitrix .slider-button, .slider-bitrix_pagination button, .home-contact-toggle, .fix-social-link, .cookie_buttons .button, .works a, .price-card a):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (max-width: 768px) {
+  .home-particle .home-services-section .title-sm { text-align: left; font-size: clamp(18px, 4.95vw, 28px); line-height: 1.2; text-wrap: pretty; }
+  .home-particle .services .service-card { min-height: clamp(265px, 72vw, 370px); aspect-ratio: auto; }
+  .home-particle .price { grid-template-columns: minmax(0, 1fr); }
+  .home-particle .price-card { grid-template-rows: auto auto auto; gap: 14px; }
+  .home-particle .price-card_value { min-height: 0; }
+  .home-particle .home-contact-tray {
+    inset-inline-end: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .home-particle .fix-social-actions { flex-direction: row; gap: 6px; }
+  .home-particle .home-contact-tray.is-ready .home-contact-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 13px;
+    border: 1px solid var(--home-line);
+    border-radius: 99px;
+    background: #fff;
+    box-shadow: 0 3px 13px rgba(13, 32, 70, .13);
+    color: var(--home-ink-blue);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .home-particle .home-contact-toggle svg { color: var(--blue); }
+  .home-particle .home-contact-tray.is-ready .fix-social-actions {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    padding: 5px;
+    border: 1px solid var(--home-line);
+    border-radius: 99px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(13, 32, 70, .14);
+  }
+  .home-particle .home-contact-tray.is-ready .home-contact-toggle[aria-expanded="false"] + .fix-social-actions { display: none; }
+  .home-particle .fix-social-actions .fix-social-link { width: 44px; height: 44px; }
+  .home-particle .fix-social-actions .fix-social-link::before { inset: 5px; width: auto; height: auto; }
+  .home-particle .fix-social-actions .fix-social-link::after { content: none; }
+  .home-particle .fix-social-actions .fix-social-link svg { transform: scale(.73); }
+  .home-particle.home-cookie-open .home-contact-tray { visibility: hidden; }
+  .home-particle .cookie {
+    align-items: stretch;
+    gap: 11px;
+    left: max(12px, env(safe-area-inset-left));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: min(430px, calc(100% - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right))));
+    max-height: calc(100dvh - 24px - env(safe-area-inset-bottom));
+    padding: 13px 14px;
+    border: 1px solid var(--home-line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 6px 26px rgba(13, 32, 70, .15);
+  }
+  .home-particle .cookie_text {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    color: #34445b;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.42;
+  }
+  .home-particle .cookie_buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); flex: none; gap: 8px; }
+  .home-particle .cookie_buttons .button { width: auto; height: 44px; padding: 8px; font-size: 13px; font-weight: 550; }
+}
+@media (max-width: 480px) {
+  .home-particle :is(.main, .footer) .title { font-size: clamp(27px, 8.4vw, 36px); }
+  .home-particle .services .service-card_title { font-size: clamp(17px, 4.7vw, 21px); }
+}
+@media (min-width: 601px) and (max-width: 768px) {
+  .home-particle .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-particle .services .service-card { min-height: 280px; aspect-ratio: 1.05; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-particle :is(.slider-bitrix .slider-button, .works .card_img img, .cookie),
+  .home-particle .slider-bitrix_pagination .swiper-pagination-bullet { transition: none; }
+}
+
+/* Keep the original navigation shape with a contrasting stroke. */
+.home-particle .slider-bitrix .slider-button svg path { stroke: var(--home-ink-blue); }
+.home-particle .slider-bitrix .slider-button:hover svg path { stroke: var(--blue); }
+.home-particle .slider-bitrix_pagination .swiper-pagination-bullet { border: 0; padding: 0; }
+.home-particle .slider-bitrix.is-waiting .swiper-pagination-bullet-active::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .home-particle .slider-bitrix .swiper-pagination-bullet-active::after { animation: none; width: 100%; }
+}
+
+.home-particle .partners {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+}
+.home-particle .partner { height: clamp(72px, 9vw, 118px); }
+.home-particle .partner img {
+  width: min(100%, 190px);
+  margin-inline: auto;
+  filter: brightness(0);
+  opacity: .8;
+}
+.home-particle .partner:first-child img { transform: translateY(-6%); }
+@media (max-width: 600px) {
+  .home-particle .partners { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-particle .partner { height: 76px; }
+}
+
+.home-particle .s-bitrix_text { min-width: 0; max-width: 100%; }
+@media (max-width: 480px) {
+  .home-particle .s-bitrix_title { font-size: clamp(16px, 4.8vw, 20px); overflow-wrap: anywhere; }
+}
+
+/* Put the art in the upper part of every partner slide on compact layouts. */
+@media (max-width: 768px) {
+  .home-particle .s-bitrix {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    align-items: start;
+    gap: 12px;
+    padding: clamp(19px, 5.2vw, 34px);
+  }
+  .home-particle .s-bitrix_text { display: contents; }
+  .home-particle .s-bitrix .s-bitrix_brand { grid-row: 1; min-height: 36px; margin: 0; }
+  .home-particle .s-bitrix .s-bitrix_img { grid-row: 2; justify-self: center; width: min(100%, 245px); margin-block: -8px; }
+  .home-particle .s-bitrix_title { grid-row: 3; min-width: 0; margin: 0; overflow-wrap: anywhere; hyphens: auto; }
+  .home-particle .s-bitrix_description { grid-row: 4; min-width: 0; margin: 0; }
+}

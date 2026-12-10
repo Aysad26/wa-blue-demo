@@ -1,0 +1,158 @@
+/* The three main entry pages share controls, while each keeps its own visual rhythm. */
+.wa-site[data-studio-entry] :is(.header .logo,.nav_link,.nav-button,.wa-skip):focus-visible {
+  outline: 2px solid #075dcc;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.wa-site[data-studio-entry] .nav_link[aria-current] { color: #075dcc; }
+.wa-site[data-studio-entry] .nav_link[aria-current] span {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+/* The heading/CTA establish the scene before the volumetric sign starts its one sweep. */
+.home-particle[data-studio-entry] .main-screen_title { text-wrap: balance; }
+.home-particle[data-studio-entry] .wa-hero-secondary { align-self: center; }
+.home-particle[data-studio-entry] .particle-fallback { opacity: .75; }
+.home-particle[data-studio-entry] .is-ready .particle-fallback { opacity: 0; }
+.home-particle[data-studio-entry] .particle-scan-trigger { animation: none; }
+
+/* Directory copy is the entry point; the point cloud remains a separate figure. */
+.wa-site.services-page .wa-art-hero[data-service-art="services-composite"] .inner-title {
+  font-size: clamp(36px, 4.3vw, 64px);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.wa-site.services-page .wa-art-hero[data-service-art="services-composite"] .description {
+  margin-bottom: clamp(18px, 2vw, 28px);
+  color: #3a4d5e;
+}
+.wa-site.services-page .wa-art-hero[data-service-art="services-composite"] .contour-viewport {
+  filter: saturate(1.13) brightness(.93);
+}
+.wa-site.services-page .wa-art-hero[data-service-art="services-composite"] .link-w-arrow_arrow svg {
+  color: #275776;
+}
+@media (min-width: 1101px) {
+  .wa-site.services-page .wa-art-hero[data-service-art="services-composite"] .contour-viewport {
+    inset: -4% -5%;
+  }
+}
+
+/* The catalogue is a working index. Keep its menu predictable and labels outside the
+   image on narrow screens, including the formerly white-on-paper full-card labels. */
+.wa-site.wa-works-index .inner-title { font-size: clamp(40px, 5.2vw, 78px); line-height: 1.06; }
+.wa-site.wa-works-index .filter .filter_item {
+  min-height: 44px;
+  font-family: Inter, Arial, sans-serif;
+  font-weight: 600;
+}
+.wa-site.wa-works-index .filter .filter_item.active {
+  background: #0c2e69;
+  border-color: #0c2e69;
+  color: #fff;
+}
+.wa-site.wa-works-index .filter .filter_item:hover { transform: none; }
+.wa-site.wa-works-index .card_img img { will-change: auto; }
+@media (max-width: 1100px) {
+  .wa-site[data-studio-entry] .nav {
+    align-items: stretch;
+    justify-content: safe center;
+    gap: 12px;
+    padding: max(86px, env(safe-area-inset-top)) max(24px, 9vw) max(28px, env(safe-area-inset-bottom));
+    transition: opacity .2s ease, visibility .2s ease;
+    transform: none;
+    overscroll-behavior: contain;
+    text-align: left;
+  }
+  .wa-site[data-studio-entry] .nav .nav_link {
+    padding: 11px 0;
+    border-bottom: 1px solid #b3cde5;
+    font-size: clamp(23px, 4.1vw, 38px);
+    line-height: 1.25;
+    transform: none;
+    transition: none;
+  }
+  .wa-site[data-studio-entry] .nav .nav_link span:first-child { transform: none; }
+  .wa-site[data-studio-entry] .nav .nav_link span[aria-hidden] { display: none; }
+  .wa-site[data-studio-entry] .nav .nav_button-order {
+    align-self: start;
+    margin-top: 12px;
+    transition: none;
+    transform: none;
+  }
+  .wa-site.services-page .wa-art-hero[data-service-art="services-composite"] .description {
+    grid-row: 3;
+    margin: 0;
+  }
+  .wa-site.services-page .wa-art-hero[data-service-art="services-composite"] .link-w-arrow-list { grid-row: 4; }
+  .wa-site.services-page .wa-art-hero[data-service-art="services-composite"] .top-screen_pic {
+    grid-row: 5;
+    width: min(100%, 410px);
+    justify-self: start;
+  }
+}
+@media (max-width: 1024px) {
+  .wa-site.wa-works-index .works .card { gap: 13px; }
+  .wa-site.wa-works-index .works .card_text { padding: 0 2px; }
+  .wa-site.wa-works-index .works .card_text .card_title { color: #172431; }
+  .wa-site.wa-works-index .works .card_text .card_tags { color: #485d70; }
+  .wa-site.wa-works-index .works [data-work-path="/wa-blue-demo/our-works/spbgik/"] .card_img {
+    aspect-ratio: 886 / 700;
+  }
+  .wa-site.wa-works-index .works [data-work-path="/wa-blue-demo/our-works/spbgik/"] .card_img img {
+    object-fit: contain;
+    object-position: center;
+  }
+  .wa-site.wa-works-index .works [data-work-path="/wa-blue-demo/our-works/spbgik/"] .wa-work-link {
+    left: clamp(12px, 1.6vw, 25px);
+    right: auto;
+  }
+}
+@media (max-width: 768px) {
+  .home-particle[data-studio-entry] .main-screen { padding-block: 94px 35px; }
+  .home-particle[data-studio-entry] .main-screen_wrap { gap: 20px; }
+  .home-particle[data-studio-entry] .main-screen_title { text-wrap: wrap; margin-bottom: 10px; }
+  .home-particle[data-studio-entry] .main-screen_subtitle { max-width: 34ch; }
+  .home-particle[data-studio-entry] .wa-hero-actions { margin-top: 13px; }
+  .home-particle[data-studio-entry] .wa-hero-actions > .button { min-height: 44px; }
+  .home-particle[data-studio-entry] .particle-stage {
+    height: clamp(188px, 63vw, 330px);
+    border-radius: 20px;
+  }
+  .wa-site.services-page .wa-art-hero[data-service-art="services-composite"] { row-gap: 14px; }
+  .wa-site.services-page .wa-art-hero[data-service-art="services-composite"] .inner-title {
+    font-size: clamp(31px, 8.5vw, 45px);
+  }
+  .wa-site.services-page .wa-art-hero[data-service-art="services-composite"] .top-screen_pic {
+    width: min(100%, 246px);
+    justify-self: center;
+  }
+  .wa-site.services-page .link-w-arrow { min-height: 48px; padding-block: 11px; }
+  .wa-site.services-page .i-services .service-card--raster {
+    min-height: 0;
+    aspect-ratio: 1.2;
+    border-radius: 22px;
+    --card-image-width: 93%;
+    --card-image-top: 22%;
+  }
+  .wa-site.wa-works-index .main-inner { padding-top: 94px; }
+  .wa-site.wa-works-index .inner-title { font-size: clamp(32px, 8.4vw, 45px); margin-bottom: 17px; }
+  .wa-site.wa-works-index .filter {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .wa-site.wa-works-index .filter .filter_item { padding: 9px 5px; }
+  .wa-site.wa-works-index .works_list { gap: 31px; }
+  .wa-site.wa-works-index .works .card .card_img { border-radius: 19px; }
+  .wa-site.wa-works-index .wa-work-link { padding: 8px 10px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-site[data-studio-entry] :is(.header .nav, .nav_link, .nav_link span, .filter_item,
+    #particle-hero, .particle-fallback, .wa-hero-actions .button) { transition: none; }
+  .wa-site[data-studio-entry] .nav_link span:first-child { transform: none; }
+  .wa-site[data-studio-entry] .nav_link span[aria-hidden] { display: none; }
+}

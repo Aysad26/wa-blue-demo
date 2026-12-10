@@ -1,0 +1,52 @@
+/* Content imported from the CMS uses the existing templates and type hierarchy. */
+.home-particle a.service-card:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+#tariffs { scroll-margin-top: 24px; }
+@media (max-width: 420px) {
+  .home-particle .form-block .subtitle,
+  .cms-page .form-block .subtitle { font-size: clamp(18px, 5.7vw, 24px); }
+}
+
+/* Give the artwork and the call to action a quiet, neutral surface. */
+:root { --wa-panel-surface: #edeef0; --wa-panel-outline: #dfe2e5; }
+.s-bitrix,
+.section-form .form-block {
+  background: var(--wa-panel-surface);
+  box-shadow: inset 0 0 0 1px var(--wa-panel-outline);
+}
+.section-form .form-block_img { display: none; }
+
+.footer { background-color: #18232f; }
+.footer .footer-top .footer-title { white-space: nowrap; }
+.footer .f-contacts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  font-family: "Inter Home", Inter, system-ui, sans-serif;
+}
+.footer .f-contacts_city { display: block; margin-bottom: 3px; font-weight: 650; }
+.footer .f-contacts_phones { display: flex; flex-wrap: wrap; gap: 5px 16px; }
+.footer .f-contacts_phones a { white-space: nowrap; }
+.footer .f-contacts_item a:focus-visible,
+.footer .social-links_item:focus-visible { outline: 2px solid #b7d7ff; outline-offset: 4px; }
+.fix-social-links.is-at-footer { visibility: hidden; pointer-events: none; }
+
+@media (max-width: 768px) {
+  .footer .footer-top,
+  .home-particle .footer .footer-top { align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+  .footer .footer-top .footer-title { font-size: clamp(26px, 7.4vw, 36px); line-height: 1.12; }
+  .footer .social-links { gap: 10px; }
+  .footer .social-links_item {
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    border: 1px solid #ffffff38;
+    border-radius: 50%;
+  }
+  .footer .social-links_item :is(img, svg) { width: 21px; height: 21px; object-fit: contain; }
+  .footer .f-contacts { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .footer .f-contacts_column { gap: 10px; }
+  .footer .f-contacts_phones { flex-direction: column; align-items: flex-start; }
+  .footer .footer-bottom_right { margin-left: 0; align-items: flex-start; gap: 12px; }
+}

@@ -1,0 +1,107 @@
+/* Shared spacing, aligned to the approved homepage. Content pages only. */
+.wa-site {
+  --wa-gutter: clamp(20px, 3vw, 48px);
+  --wa-section-space: clamp(40px, 4.5vw, 76px);
+  --wa-block-gap: clamp(28px, 3.8vw, 56px);
+  --wa-card-gap: clamp(18px, 2vw, 32px);
+  --wa-panel-padding: clamp(28px, 4vw, 64px);
+}
+.wa-site .content-wrap { max-width: 1680px; padding-inline: var(--wa-gutter); }
+.wa-site:not(.home-particle) .main-inner { padding-top: clamp(124px, 10vw, 160px); padding-bottom: var(--wa-section-space); }
+.wa-site:not(.home-particle) .top-screen { margin-bottom: var(--wa-section-space); }
+.wa-site .top-screen.wa-art-hero { max-width: 1680px; padding-inline: var(--wa-gutter); margin-bottom: var(--wa-section-space); }
+.wa-site .wa-art-hero .content-wrap { padding: 0; }
+.wa-site .inner-title { margin-bottom: 24px; overflow-wrap: anywhere; }
+.wa-site .description { line-height: 1.5; }
+.wa-site .description > :first-child { margin-top: 0; }
+.wa-site .description > :last-child { margin-bottom: 0; }
+.wa-site .top-screen .description { margin-bottom: 24px; }
+.wa-site .wa-art-hero .description:last-child { margin-bottom: 0; }
+.wa-site .page_content > .content-wrap { display: flow-root; }
+.wa-site .page_content > .content-wrap > :is(section,.block-w-photo-list) { margin-block: 0; }
+.wa-site .page_content > .content-wrap > :is(.section,.section-w-icons,.section-w-columns,.section-screen) { padding-block: 0; }
+.wa-site .page_content > .content-wrap > section + section,
+.wa-site .page_content > .content-wrap > .block-w-photo-list { margin-top: var(--wa-section-space); }
+.wa-site :is(.white-banner,.blue-banner) { padding: var(--wa-panel-padding); }
+.wa-site :is(.white-banner,.blue-banner) > :last-child { margin-bottom: 0; }
+.wa-site .page .section-form { margin-top: var(--wa-section-space); }
+.wa-site .page_content > .content-wrap > .section-other-projects { margin-top: var(--wa-section-space); }
+.wa-site :is(.works_header,.title-w-link) { margin-bottom: var(--wa-block-gap); gap: 20px; }
+.wa-site .works_list { gap: clamp(36px, 5vw, 80px); }
+.wa-site .filter { gap: 10px; margin-bottom: var(--wa-block-gap); }
+.wa-site .block-w-photo-list { gap: var(--wa-section-space); }
+.wa-site .block-w-photo { gap: var(--wa-block-gap); }
+.wa-site .block-w-photo_text { min-width: 0; }
+.wa-site .block-w-icon-grid { gap: 28px 32px; }
+.wa-site :is(.section-w-icons_left,.section-w-columns_left,.section-w-columns_right) { min-width: 0; }
+.wa-site .i-services { gap: var(--wa-section-space); }
+.wa-site .i-service { gap: var(--wa-block-gap); align-items: center; }
+.wa-site .i-service.wa-unnumbered .i-service_text { padding-top: 0; }
+.wa-site .i-service.wa-unnumbered .i-service_number { display: none; }
+.wa-site .i-service_description { margin-bottom: 24px; line-height: 1.5; }
+.wa-site .i-price { gap: var(--wa-card-gap); }
+.wa-site .i-price .price-card { padding: clamp(24px, 2.5vw, 40px); height: auto; min-width: 0; gap: 28px; }
+.wa-site .price-card_top,.wa-site .price-card_bottom { width: 100%; min-width: 0; }
+.wa-site .i-price .price-card_bottom { margin-top: auto; }
+.wa-site .i-price .button { width: 100%; padding-inline: 18px; min-height: 48px; line-height: 1.25; }
+.wa-site .i-price .price-card_value { line-height: 1.25; overflow-wrap: anywhere; }
+.wa-site .form-block { padding: clamp(32px, 5vw, 80px); }
+.wa-site .form-block_wrap { max-width: 100%; gap: var(--wa-block-gap); }
+.wa-site .form-block_text { flex: 1 1 0; }
+.wa-site .form-block .subtitle { margin: 0 0 24px; }
+.wa-site .form { max-width: 100%; }
+.wa-site .form-brief { gap: var(--wa-block-gap); }
+.wa-site .form-brief_section { gap: 24px; }
+.wa-site .form-brief_columns { gap: var(--wa-block-gap); grid-template-columns: repeat(2,minmax(0,1fr)); }
+.wa-site .form-brief_wrap { gap: 20px 24px; }
+.wa-site .form-brief_wrap .form-item--md { width: calc(50% - 12px); }
+.wa-site .form-brief :is(.button,.input-file) { max-width: 100%; }
+.wa-site .tabs-head { margin-bottom: var(--wa-block-gap); gap: 10px; }
+.wa-site .footer { padding-block: clamp(48px,5vw,76px); }
+.wa-site .footer-top { margin-bottom: var(--wa-block-gap); }
+.wa-site .wa-empty-hero { min-height: 0; }
+.wa-site .wa-empty-hero .inner-title { max-width: 100%; }
+.wa-site .wa-empty-hero :is(.top-screen_project-pic,.description) { display: none; }
+.wa-site .wa-empty-section { display: none; }
+.wa-site .button { min-height: 48px; line-height: 1.25; max-width: 100%; }
+.wa-site .table-block { padding: clamp(20px,3vw,48px); }
+@media (min-width:1101px) {
+  .wa-site .nav_link { font-size: clamp(14px,1.05vw,17px); line-height: 1.3; }
+}
+@media (max-width:1200px) {
+  .wa-site .form-block_text { flex: 0 1 auto; }
+}
+@media (max-width:1024px) {
+  .wa-site .form-brief_columns { grid-template-columns: minmax(0,1fr); }
+  .wa-site .i-service { align-items: stretch; }
+  .wa-site .block-w-photo_img { width: 100%; }
+  .wa-site:not(.home-particle) .works .card { display:flex;flex-direction:column;min-height:0;overflow:visible;gap:16px; }
+  .wa-site:not(.home-particle) .works .card .card_img { position:relative;inset:auto;order:-1;width:100%;height:auto;aspect-ratio:16/10; }
+  .wa-site:not(.home-particle) .works .card .card_text { max-width:48rem;padding:0 2px;gap:8px; }
+  .wa-site:not(.home-particle) .works .card .card_title { color:var(--black);font-size:clamp(17px,2.55vw,24px);line-height:1.32; }
+  .wa-site:not(.home-particle) .works .card .card_tags { color:#536278;font-size:14px; }
+}
+@media (max-width:768px) {
+  .wa-site { --wa-section-space: 40px; --wa-block-gap: 28px; --wa-panel-padding: 28px 24px; }
+  .wa-site:not(.home-particle) .main-inner { padding-top: 100px; }
+  .wa-site .inner-title { margin-bottom: 20px; }
+  .wa-site .description { width:100%;font-size:17px;line-height:1.5; }
+  .wa-site .form-block { padding:32px 24px;border-radius:28px; }
+  .wa-site .form-block_wrap { gap:24px; }
+  .wa-site .form-block_text { font-size:17px;line-height:1.5; }
+  .wa-site .block-w-icon-grid { gap:20px; }
+  .wa-site .form-brief_wrap .form-item--md { width:100%; }
+  .wa-site .table-block { padding:20px 12px; }
+  .wa-site .button { font-size:16px;padding:14px 22px; }
+  .wa-site .i-price .price-card { padding:28px 24px; }
+  .wa-site .price-card_notes { margin-top:20px; }
+  .wa-site .tabs-head_button { min-height:44px; }
+}
+@media (max-width:380px) {
+  .wa-site { --wa-gutter:16px; --wa-panel-padding:24px 20px; }
+  .wa-site .form-block { padding:28px 20px; }
+}
+
+.wa-site .section-screen + .button { margin-top: var(--wa-block-gap); }
+
+#works-list .card[hidden] { display:none; }
